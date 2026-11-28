@@ -156,8 +156,8 @@ contacts, install-packages or `AD_ID` permissions).
   OAuth consent screen still has to be published (and may need brand verification) before people outside the
   test users can sign in.
 - **Uploads.** The first AAB goes up by hand, signed with the upload key. After that, every merge to `main` uploads
-  the bundle to the internal track, with `text/<locale>/release_notes.txt` as "What's new", and **Actions →
-  Publish to Play Store** promotes it to closed/open testing or production. Setup (service account, secrets):
+  the bundle to the internal track, with `text/<locale>/release_notes.txt` as "What's new". Promoting to
+  other tracks is done in Play Console. Setup (service account, secrets):
   [CI_CD.md, "Google Play"](../CI_CD.md#google-play).
 - **Data safety** and **App access** must be filled in before review: see [`data-safety.md`](data-safety.md) and
   [`testing-instructions.md`](testing-instructions.md).
