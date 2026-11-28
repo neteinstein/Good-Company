@@ -255,7 +255,7 @@ before changing that area**, and put new area-specific notes in that skill, not 
 20. **Blogs & feeds.** Fetched from the device, at most every 20 h; CORS failures on the web are expected. Details in
     `area-backup-sync`.
 21. **Sideload self-update.** Only in the sideload build; tied to the latest-release title and asset in
-    `test-apk.yml`. Details in `area-backup-sync`.
+    `release.yml`. Details in `area-backup-sync`.
 22. **Contact write-back (Android sideload only).** The mirror never deletes, never edits the user's own contact rows
     and never writes emails, postal addresses or photos. Details in `area-contacts`.
 23. **Known gaps / follow-ups:** the API key and the backup key (D4) are stored in plain app storage (Settings), not

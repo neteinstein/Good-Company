@@ -4,7 +4,7 @@ Two workflows:
 
 - [`.github/workflows/ci.yml`](.github/workflows/ci.yml) (**CI**) runs on every pull request, on pushes to `main`,
   and on manual dispatch. Newer runs cancel older ones for the same PR or branch.
-- [`.github/workflows/test-apk.yml`](.github/workflows/test-apk.yml) (**Test APK**) runs after CI succeeds on a
+- [`.github/workflows/release.yml`](.github/workflows/release.yml) (**Release**) runs after CI succeeds on a
   push to `main` (every merged PR), and on manual dispatch. It publishes installable test APKs; see
   [Releases](#releases). With the Play secrets it also uploads the Play bundle to Google Play's internal track.
 
@@ -34,9 +34,9 @@ Versions start at `0.1.0` and the patch goes up by one per release (`v0.1.0`, `v
 `…/releases/latest/download/good-company-play.apk` and `…/good-company-sideload.apk`. Each run also keeps
 a `test-apks-<run>` artifact (APKs, AAB + R8 `mapping-play.txt`) for 30 days.
 
-**Versions:** `versionCode` = the Test APK run number, `versionName` = `0.1.<n>` (Gradle properties
+**Versions:** `versionCode` = the Release run number, `versionName` = `0.1.<n>` (Gradle properties
 `goodcompany.versionCode` / `goodcompany.versionName`; local builds keep `1` / `0.1.0`). To move to `0.2.x` or `1.0.0`,
-change the `v0.1.` prefix in the "Next version" step of `test-apk.yml`.
+change the `v0.1.` prefix in the "Next version" step of `release.yml`.
 
 **Signing:**
 
@@ -56,28 +56,28 @@ build with the same keystore, or Android refuses the update (the debug-key fallb
 **Safety:** the job runs only for a CI run whose event was `push` on `main`, so a pull request (even from a fork
 whose branch is called `main`) can never reach the secrets. It checks out the exact commit CI tested.
 
-Run it by hand from **Actions → Test APK → Run workflow**, for example after adding the signing secrets.
+Run it by hand from **Actions → Release → Run workflow**, for example after adding the signing secrets.
 
 ## Google Play
 
 The Play listing itself (text, graphics, Data safety) is in [`store-listing/`](store-listing/README.md). Uploads work
 like in neteinstein/sms-redirect, with one difference: CI only ever uploads to the **internal** track. Promoting a
-build to other tracks is done in Play Console, because `versionCode` is the Test APK run number (the sideload
+build to other tracks is done in Play Console, because `versionCode` is the Release run number (the sideload
 self-update depends on it) and Play never takes a versionCode twice.
 
 ```
-merge to main → CI green → Test APK (run N) ─┬─ GitHub release v0.1.x (APKs + AAB)
+merge to main → CI green → Release (run N) ─┬─ GitHub release v0.1.x (APKs + AAB)
                                              └─ the same AAB, versionCode N → Play internal track
 ```
 
-- **Automatic, every merge:** Test APK builds `:androidApp:bundleRelease` in the same Gradle run as the APKs (the same
+- **Automatic, every merge:** Release builds `:androidApp:bundleRelease` in the same Gradle run as the APKs (the same
   `release` build as `good-company-play.apk`, whose permissions were just checked), attaches it to the GitHub release
   as `good-company-play.aab`, and then uploads it to the **internal**
   track with its R8 mapping (for readable crash reports in Play Console) and the "What's new" text from
   `store-listing/text/<locale>/release_notes.txt`. It is skipped, with a notice, while `PLAY_STORE_SERVICE_ACCOUNT_JSON`
   is missing. A Play failure fails the run, but the GitHub release is
   already out.
-- **The uploader** is `.github/scripts/play_publish.py` (unit tests next to it, run by CI and Test APK): it commits the
+- **The uploader** is `.github/scripts/play_publish.py` (unit tests next to it, run by CI and Release): it commits the
   edit with or without `changesNotSentForReview`, whichever Play asks for, creates a draft while the app itself is
   still a draft, and explains errors only Play Console can fix.
 
@@ -100,12 +100,12 @@ merge to main → CI green → Test APK (run N) ─┬─ GitHub release v0.1.x 
 ### Troubleshooting
 
 - **403 / "does not have permission":** the service account lacks access to the app (step 4).
-- **"has already been used" (versionCode):** that run's build is already on Play; re-run Test APK for a new one.
+- **"has already been used" (versionCode):** that run's build is already on Play; re-run Release for a new one.
 - **"Package not found":** the app doesn't exist in Play Console yet, or the first manual upload is missing (steps 1–2).
 - **"upload key" / wrong signature:** the keystore secrets aren't the upload key Play expects (step 3).
 - **"draft app":** until the app's first release is reviewed, Play only accepts drafts; the script creates one and
   says so. Roll it out from Play Console.
-- **Upload failed but the GitHub release exists:** re-run the failed Test APK job (same run number, same
+- **Upload failed but the GitHub release exists:** re-run the failed Release job (same run number, same
   versionCode), or merge again.
 
 ## Artifacts
@@ -113,7 +113,7 @@ merge to main → CI green → Test APK (run N) ─┬─ GitHub release v0.1.x 
 | Artifact | From | Retention |
 |---|---|---|
 | `android-apks` (CI) | debug, release-unsigned, sideload-unsigned APKs | 7 days |
-| `test-apks-<run>` (Test APK) | signed `good-company-play.apk`, `good-company-sideload.apk`, `good-company-play.aab`, `mapping-play.txt` | 30 days (latest also on the latest release) |
+| `test-apks-<run>` (Release) | signed `good-company-play.apk`, `good-company-sideload.apk`, `good-company-play.aab`, `mapping-play.txt` | 30 days (latest also on the latest release) |
 | `r8-mapping` | `mapping.txt` for de-obfuscating release crashes | 30 days |
 | `test-and-coverage-reports` | JUnit XML/HTML + Kover XML/HTML | 14 days |
 | `lint-reports` | Android Lint HTML/XML/SARIF | 14 days |
@@ -123,9 +123,9 @@ merge to main → CI green → Test APK (run N) ─┬─ GitHub release v0.1.x 
 
 | Secret | Used by | Notes |
 |---|---|---|
-| `GOOGLE_SERVICES_JSON` | Build (Android) on `push`/`workflow_dispatch`, and Test APK | Full contents of the real `google-services.json`. **Pull requests always use the committed placeholder** `androidApp/google-services.json.ci`, so secrets never reach PR builds (including from forks). If the secret is missing, the placeholder is used everywhere. |
-| `KEYSTORE_BASE64`, `KEYSTORE_PASSWORD`, `KEY_ALIAS`, `KEY_PASSWORD` | Test APK | **Required**: the run fails without the first three. `base64 -w0 your.jks` for the first; the key password falls back to the store password if empty. The workflow writes them into a temporary `keystore.properties`, the same file local signed builds use. Use your **upload key**, never the Play App Signing key: Play uploads (below) are only accepted with the upload key. |
-| `PLAY_STORE_SERVICE_ACCOUNT_JSON` | Test APK, Publish to Play Store | Optional. The service account's JSON key ([Google Play](#google-play), setup step 4). Without it, nothing is uploaded to Play. |
+| `GOOGLE_SERVICES_JSON` | Build (Android) on `push`/`workflow_dispatch`, and Release | Full contents of the real `google-services.json`. **Pull requests always use the committed placeholder** `androidApp/google-services.json.ci`, so secrets never reach PR builds (including from forks). If the secret is missing, the placeholder is used everywhere. |
+| `KEYSTORE_BASE64`, `KEYSTORE_PASSWORD`, `KEY_ALIAS`, `KEY_PASSWORD` | Release | **Required**: the run fails without the first three. `base64 -w0 your.jks` for the first; the key password falls back to the store password if empty. The workflow writes them into a temporary `keystore.properties`, the same file local signed builds use. Use your **upload key**, never the Play App Signing key: Play uploads (below) are only accepted with the upload key. |
+| `PLAY_STORE_SERVICE_ACCOUNT_JSON` | Release | Optional. The service account's JSON key ([Google Play](#google-play), setup step 4). Without it, nothing is uploaded to Play. |
 | *(planned)* App Store Connect API key, distribution certificate + provisioning profile | iOS archive/upload | Not wired yet. |
 
 Nothing else is secret. The Anthropic API key is supplied by each user in the app and never touches CI.
@@ -144,7 +144,7 @@ Nothing else is secret. The Anthropic API key is supplied by each user in the ap
 ```bash
 cp androidApp/google-services.json.ci androidApp/google-services.json   # only needed for release builds
 ./gradlew :androidApp:assembleDebug :androidApp:assembleRelease :androidApp:assembleSideload
-# What the Test APK workflow builds (signed only if keystore.properties points at the upload keystore):
+# What the Release workflow builds (signed only if keystore.properties points at the upload keystore):
 ./gradlew :androidApp:assembleRelease :androidApp:assembleSideload :androidApp:bundleRelease \
   -Pgoodcompany.versionCode=42 -Pgoodcompany.versionName=0.1.42
 ./gradlew testDebugUnitTest koverXmlReport koverVerify

@@ -15,7 +15,7 @@ if (file("google-services.json").exists()) {
     apply(plugin = libs.plugins.google.services.get().pluginId)
 }
 
-// CI test builds (.github/workflows/test-apk.yml) pass these so every build installs over the previous one
+// CI test builds (.github/workflows/release.yml) pass these so every build installs over the previous one
 // and testers can tell builds apart: -Pgoodcompany.versionCode=<run> -Pgoodcompany.versionName=<x.y.z>
 val ciVersionCode = providers.gradleProperty("goodcompany.versionCode").orNull?.toIntOrNull()
 val ciVersionName = providers.gradleProperty("goodcompany.versionName").orNull?.takeIf { it.isNotBlank() }

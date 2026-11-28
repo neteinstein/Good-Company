@@ -1,6 +1,6 @@
 ---
 name: area-backup-sync
-description: Rules for data leaving or entering Good Company outside the database - backup export/restore files, encrypted backups (D4, the backup password and recovery key), Google Drive backup (private appdata folder, OAuth per platform), blogs and RSS/Atom feeds, and the sideload build's self-update from the latest GitHub release. Use before touching ExportBackupUseCase/EncryptBackupUseCase/OpenBackupUseCase/RestoreBackupUseCase, CryptographyBackupCrypto, GoogleDriveBackupStore, FeedParser/KtorFeedFetcher, GitHubReleaseUpdateSource, CheckForUpdateUseCase, AppUpdater or test-apk.yml.
+description: Rules for data leaving or entering Good Company outside the database - backup export/restore files, encrypted backups (D4, the backup password and recovery key), Google Drive backup (private appdata folder, OAuth per platform), blogs and RSS/Atom feeds, and the sideload build's self-update from the latest GitHub release. Use before touching ExportBackupUseCase/EncryptBackupUseCase/OpenBackupUseCase/RestoreBackupUseCase, CryptographyBackupCrypto, GoogleDriveBackupStore, FeedParser/KtorFeedFetcher, GitHubReleaseUpdateSource, CheckForUpdateUseCase, AppUpdater or release.yml.
 ---
 
 # Area: backup, Drive, feeds and updates
@@ -16,7 +16,7 @@ of `persistence-change`.
   `ExportBackupUseCase()` out as it is. Reading goes through `OpenBackupUseCase` (old plain files still restore).
 - Drive: scopes `drive.appdata` + `drive.file` (`DRIVE_SCOPES`); the encrypted backup is one file in the private
   `appDataFolder`; the old visible plain file is only read, or trashed when the user agrees (D5).
-- Self-update depends on the release title and asset name in `.github/workflows/test-apk.yml`; change both together.
+- Self-update depends on the release title and asset name in `.github/workflows/release.yml`; change both together.
 
 ## Reference (moved from AGENTS.md)
 
@@ -36,7 +36,7 @@ of `persistence-change`.
     latest GitHub release (`v0.1.<n>`, title `<version> (build #<run>)`, run number = `versionCode`, asset `good-company-sideload.apk`);
     `CheckForUpdateUseCase` compares it with the installed `versionCode`; `AppUpdater` (Android) downloads the APK to
     `cache/updates/` and opens the system installer through the sideload-only FileProvider. Keep the release title and
-    asset name in `.github/workflows/test-apk.yml` in step with the source. Android only installs over a build signed with
+    asset name in `.github/workflows/release.yml` in step with the source. Android only installs over a build signed with
     the same key (see CI_CD.md "Signing").
 
 ## Encrypted backups (D4, issue #165)

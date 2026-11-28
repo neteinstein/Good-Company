@@ -124,7 +124,7 @@ class PublishTest(unittest.TestCase):
         self.assertEqual(1, sum(1 for c in play.calls if c[0] == "commit"))
 
     def test_console_only_errors_get_an_explanation(self):
-        self.assertIn("Test APK", console_fix_for("APK specifies a version code that has already been used."))
+        self.assertIn("Release", console_fix_for("APK specifies a version code that has already been used."))
         self.assertIn("Users and permissions", console_fix_for("The caller does not have permission"))
         self.assertIsNone(console_fix_for(MUST_NOT_SET))
 
