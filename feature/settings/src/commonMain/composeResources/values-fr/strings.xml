@@ -56,6 +56,10 @@
     <string name="privacy_contacts_write">Les contacts sont lus pour créer ta liste. Les anniversaires, enfants, événements et notes que tu ajoutes ici sont aussi enregistrés sur le contact (uniquement sur cet appareil).</string>
     <string name="privacy_call_log">Le journal d’appels n’est lu que dans la version sideload.</string>
     <string name="privacy_end">Rien n’est envoyé, sauf les requêtes à l’IA et les sauvegardes Google Drive que tu lances. Les SMS ne sont jamais lus.</string>
+    <string name="report_child_safety">Signaler un problème de sécurité des enfants</string>
+    <string name="report_child_safety_hint">Signalez-nous un contenu ou un comportement pouvant impliquer un enfant en danger ou exploité. Ouvre un e-mail au développeur.</string>
+    <string name="report_child_safety_subject">Problème de sécurité des enfants – Good Company</string>
+    <string name="report_child_safety_body">Ce qui s’est passé, quand, et tout détail utile :</string>
     <string name="footer">Good Company %1$s · %2$s · fait avec 💛</string>
     <string name="msg_key_saved">Clé d’API enregistrée sur cet appareil</string>
     <string name="msg_key_removed">Clé d’API supprimée</string>

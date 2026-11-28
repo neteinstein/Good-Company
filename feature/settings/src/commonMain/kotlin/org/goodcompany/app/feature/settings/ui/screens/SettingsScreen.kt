@@ -41,6 +41,7 @@ import androidx.compose.material.icons.rounded.Lock
 import androidx.compose.material.icons.rounded.Notifications
 import androidx.compose.material.icons.rounded.Palette
 import androidx.compose.material.icons.rounded.Place
+import androidx.compose.material.icons.rounded.Flag
 import androidx.compose.material.icons.rounded.Replay
 import androidx.compose.material.icons.rounded.Restore
 import androidx.compose.material.icons.rounded.Schedule
@@ -90,6 +91,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
@@ -265,6 +267,10 @@ import org.goodcompany.app.feature.settings.resources.private_notifications_hint
 import org.goodcompany.app.feature.settings.resources.quiet_note
 import org.goodcompany.app.feature.settings.resources.reminders
 import org.goodcompany.app.feature.settings.resources.replay_intro
+import org.goodcompany.app.feature.settings.resources.report_child_safety
+import org.goodcompany.app.feature.settings.resources.report_child_safety_body
+import org.goodcompany.app.feature.settings.resources.report_child_safety_hint
+import org.goodcompany.app.feature.settings.resources.report_child_safety_subject
 import org.goodcompany.app.feature.settings.resources.sample
 import org.goodcompany.app.feature.settings.resources.sample_add_hint
 import org.goodcompany.app.feature.settings.resources.sample_loaded
@@ -879,6 +885,18 @@ fun SettingsContent(
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.padding(horizontal = 16.dp),
+                )
+                val uriHandler = LocalUriHandler.current
+                val reportUri = childSafetyReportUri(
+                    stringResource(Res.string.report_child_safety_subject),
+                    stringResource(Res.string.report_child_safety_body) + "\n\n",
+                )
+                ListItem(
+                    modifier = Modifier.clickable { runCatching { uriHandler.openUri(reportUri) } },
+                    leadingContent = { Icon(Icons.Rounded.Flag, null) },
+                    headlineContent = { Text(stringResource(Res.string.report_child_safety), style = MaterialTheme.typography.titleSmall) },
+                    supportingContent = { Text(stringResource(Res.string.report_child_safety_hint)) },
+                    colors = ListItemDefaults.colors(containerColor = Color.Transparent),
                 )
                 if (canLock) {
                     SwitchRow(stringResource(Res.string.app_lock), stringResource(Res.string.app_lock_hint), s.appLock, actions.onAppLockChange)

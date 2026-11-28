@@ -89,6 +89,10 @@
     <string name="privacy_contacts_write">Contacts are read to build your list. Birthdays, kids, events and notes you add here are also saved on the contact (on this device only).</string>
     <string name="privacy_call_log">The call log is only read in the sideload build.</string>
     <string name="privacy_end">Nothing is uploaded except the AI requests and Google Drive backups you start. SMS are never read.</string>
+    <string name="report_child_safety">Report a child safety concern</string>
+    <string name="report_child_safety_hint">Tell us about content or behaviour that may involve a child being harmed or exploited. Opens an email to the developer.</string>
+    <string name="report_child_safety_subject">Child safety concern – Good Company</string>
+    <string name="report_child_safety_body">What happened, when, and any details that help us understand it:</string>
     <string name="footer">Good Company %1$s · %2$s · made with 💛</string>
 
     <string name="msg_key_saved">API key saved on this device</string>

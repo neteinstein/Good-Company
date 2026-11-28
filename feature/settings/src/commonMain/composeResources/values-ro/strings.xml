@@ -56,6 +56,10 @@
     <string name="privacy_contacts_write">Contactele sunt citite ca să-ți construim lista. Zilele de naștere, copiii, evenimentele și notele pe care le adaugi aici sunt salvate și pe contact (doar pe acest dispozitiv).</string>
     <string name="privacy_call_log">Jurnalul de apeluri e citit doar în versiunea sideload.</string>
     <string name="privacy_end">Nu se trimite nimic în afara cererilor către AI și a copiilor în Google Drive pe care le faci tu. SMS-urile nu sunt citite niciodată.</string>
+    <string name="report_child_safety">Raportează o problemă de siguranță a copiilor</string>
+    <string name="report_child_safety_hint">Spune-ne despre conținut sau comportament care ar putea implica un copil rănit sau exploatat. Deschide un e-mail către dezvoltator.</string>
+    <string name="report_child_safety_subject">Problemă de siguranță a copiilor – Good Company</string>
+    <string name="report_child_safety_body">Ce s-a întâmplat, când și orice detalii care ne ajută să înțelegem:</string>
     <string name="footer">Good Company %1$s · %2$s · făcut cu 💛</string>
     <string name="msg_key_saved">Cheia API a fost salvată pe acest dispozitiv</string>
     <string name="msg_key_removed">Cheia API a fost eliminată</string>
