@@ -6,7 +6,7 @@
 # Everything is signed with the upload keystore from the KEYSTORE_BASE64 / KEYSTORE_PASSWORD / KEY_ALIAS / KEY_PASSWORD secrets; without them the run fails.
 # With the PLAY_STORE_SERVICE_ACCOUNT_JSON secret it also uploads that bundle
 # (versionCode = this run's number) to Google Play's internal track (always internal; promoting to other tracks is done in Play Console).
-name: Test APK
+name: Release
 
 on:
   workflow_run:
@@ -17,7 +17,7 @@ on:
 
 # Only the newest merge matters: a newer run replaces an older one that is still building.
 concurrency:
-  group: test-apk
+  group: release
   cancel-in-progress: true
 
 permissions:
@@ -28,7 +28,7 @@ env:
   JAVA_VERSION: "21"
 
 jobs:
-  test-apk:
+  release:
     name: Build and publish test APKs
     # Only after a green CI run triggered by a push to main. A workflow_run from a pull request (even a fork's
     # branch called "main") never gets here, so secrets are only used on code that is already on main.

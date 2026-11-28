@@ -123,7 +123,7 @@ jobs:
       - uses: gradle/actions/setup-gradle@v6
       - name: Translations complete
         run: python3 scripts/check-strings.py
-      # The Google Play uploader (test-apk.yml) and the store "What's new" lengths.
+      # The Google Play uploader (release.yml) and the store "What's new" lengths.
       # Standard library only: the tests use a fake Play client.
       - name: Play upload script tests
         working-directory: .github/scripts

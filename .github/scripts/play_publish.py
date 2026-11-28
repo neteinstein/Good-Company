@@ -36,7 +36,7 @@ TRACK = "internal"
 CONSOLE_ONLY_ERRORS = [
     (
         "has already been used",
-        "Play already has this versionCode. Run the 'Test APK' workflow again (each run is a new "
+        "Play already has this versionCode. Run the 'Release' workflow again (each run is a new "
         "versionCode), or merge another change.",
     ),
     (
