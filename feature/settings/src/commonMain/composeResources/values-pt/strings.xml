@@ -56,6 +56,10 @@
     <string name="privacy_contacts_write">Os contactos são lidos para criar a tua lista. Os aniversários, filhos, eventos e notas que acrescentares aqui também ficam guardados no contacto (só neste dispositivo).</string>
     <string name="privacy_call_log">O registo de chamadas só é lido na versão sideload.</string>
     <string name="privacy_end">Nada é enviado exceto os pedidos à IA e as cópias para o Google Drive que fizeres. As SMS nunca são lidas.</string>
+    <string name="report_child_safety">Denunciar um problema de segurança infantil</string>
+    <string name="report_child_safety_hint">Conta-nos se houve conteúdo ou comportamento que possa envolver uma criança em perigo ou explorada. Abre um email para o programador.</string>
+    <string name="report_child_safety_subject">Preocupação com a segurança infantil – Good Company</string>
+    <string name="report_child_safety_body">O que aconteceu, quando, e quaisquer detalhes que ajudem a perceber:</string>
     <string name="footer">Good Company %1$s · %2$s · feito com 💛</string>
     <string name="msg_key_saved">Chave da API guardada neste dispositivo</string>
     <string name="msg_key_removed">Chave da API removida</string>
