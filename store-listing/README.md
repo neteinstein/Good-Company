@@ -29,6 +29,7 @@ store-listing/
 │   └── tenInchTablet/                same 8 moments, 2560x1440 "large screen" layout
 ├── scripts/store_assets/build.sh     regenerates everything under graphics/ + screenshots/ (needs Playwright)
 ├── data-safety.md                    cheat-sheet for the Data safety questionnaire
+├── privacy-policy.md                 the privacy policy published at pedrovicente.pt/privacy/good-company
 └── testing-instructions.md           App access instructions + internal-track QA checklist
 ```
 
@@ -131,11 +132,11 @@ contacts, install-packages or `AD_ID` permissions).
 - **Content rating:** Everyone. Run the questionnaire: no ads, no user-to-user communication or sharing between
   users, no gambling. The optional AI features use the user's own Anthropic API key.
 - **Ads:** No ads.
-- **Contact email:** ⚠️ not decided yet. Add a support address before submitting.
-- **Privacy Policy URL:** ⚠️ **required, and there is no privacy policy yet.** Play rejects apps that request
-  location, calendar or contacts data without one. Write `PrivacyPolicy.md` at the repo root (it can follow
-  [`data-safety.md`](data-safety.md) and the README's Privacy section) and use
-  `https://github.com/neteinstein/Good-Company/blob/main/PrivacyPolicy.md`.
+- **Contact email:** `play-store-neteinstein@googlegroups.com`, the address the privacy policy gives.
+- **Privacy Policy URL:** `https://www.pedrovicente.pt/privacy/good-company`. Its text is
+  [`privacy-policy.md`](privacy-policy.md); it is hosted outside this repo so the URL keeps working if the repo
+  goes private. When the app starts handling data differently, update the policy, the published page and
+  [`data-safety.md`](data-safety.md) together.
 - **Website:** `https://github.com/neteinstein/Good-Company`
 
 ## Before the first upload
