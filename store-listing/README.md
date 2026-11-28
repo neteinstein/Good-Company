@@ -30,6 +30,7 @@ store-listing/
 ├── scripts/store_assets/build.sh     regenerates everything under graphics/ + screenshots/ (needs Playwright)
 ├── data-safety.md                    cheat-sheet for the Data safety questionnaire
 ├── privacy-policy.md                 the privacy policy published at pedrovicente.pt/privacy/good-company
+├── child-safety-standards.md         the child safety standards published at pedrovicente.pt/child-safety/good-company
 └── testing-instructions.md           App access instructions + internal-track QA checklist
 ```
 
@@ -137,6 +138,11 @@ contacts, install-packages or `AD_ID` permissions).
   [`privacy-policy.md`](privacy-policy.md); it is hosted outside this repo so the URL keeps working if the repo
   goes private. When the app starts handling data differently, update the policy, the published page and
   [`data-safety.md`](data-safety.md) together.
+- **Child safety standards** (App content → Child safety standards, required for the social and dating
+  categories): `https://www.pedrovicente.pt/child-safety/good-company`, text in
+  [`child-safety-standards.md`](child-safety-standards.md). The child safety point of contact is the same email.
+  Play also asks for an in-app way to send feedback or concerns: the app has none yet (no contact or feedback
+  entry in Settings).
 - **Website:** `https://github.com/neteinstein/Good-Company`
 
 ## Before the first upload
