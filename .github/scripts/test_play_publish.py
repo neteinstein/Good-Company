@@ -6,7 +6,7 @@ import unittest
 from unittest import mock
 
 import play_publish
-from play_publish import PlayError, console_fix_for, promote_stage, publish, read_release_notes, upload_stage
+from play_publish import PlayError, console_fix_for, publish, read_release_notes, upload_stage
 
 MUST_NOT_SET = (
     "Changes are sent for review automatically. The query parameter changesNotSentForReview must not be set."
@@ -21,12 +21,11 @@ MUST_SET = (
 class FakePlay:
     """Accepts a commit only with [accepted_flag]; optionally discards the edit on a failed commit."""
 
-    def __init__(self, accepted_flag, discard_edit_on_failure=False, draft_app=False, other_error=None, tracks=None):
+    def __init__(self, accepted_flag, discard_edit_on_failure=False, draft_app=False, other_error=None):
         self.accepted_flag = accepted_flag
         self.discard_edit_on_failure = discard_edit_on_failure
         self.draft_app = draft_app
         self.other_error = other_error
-        self.tracks = tracks or {}
         self.calls = []
         self.edits = 0
         self.live_edits = set()
@@ -45,10 +44,6 @@ class FakePlay:
 
     def upload_mapping(self, edit, version_code, mapping):
         self.calls.append(("mapping", edit, version_code))
-
-    def get_track(self, edit, track):
-        self.calls.append(("get", edit, track))
-        return self.tracks.get(track, {})
 
     def update_track(self, edit, track, version_codes, status, notes):
         self.calls.append(("track", edit, track, tuple(version_codes), status, len(notes)))
@@ -127,20 +122,6 @@ class PublishTest(unittest.TestCase):
         with self.assertRaises(PlayError):
             publish(play, UPLOAD, "internal")
         self.assertEqual(1, sum(1 for c in play.calls if c[0] == "commit"))
-
-    def test_promotes_the_newest_release_of_the_source_track_without_uploading(self):
-        play = FakePlay(
-            accepted_flag=False,
-            tracks={"internal": {"releases": [{"versionCodes": ["150"]}, {"versionCodes": ["152"]}, {"status": "halted"}]}},
-        )
-
-        self.assertEqual([152], publish(play, promote_stage("internal"), "beta", notes=[{"language": "en-US", "text": "x"}]))
-        self.assertIn(("track", "e1", "beta", (152,), "completed", 1), play.calls)
-        self.assertFalse(any(c[0] == "upload" for c in play.calls))
-
-    def test_promoting_an_empty_track_fails(self):
-        with self.assertRaises(PlayError):
-            publish(FakePlay(accepted_flag=False), promote_stage("internal"), "beta")
 
     def test_console_only_errors_get_an_explanation(self):
         self.assertIn("Test APK", console_fix_for("APK specifies a version code that has already been used."))

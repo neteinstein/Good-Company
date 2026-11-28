@@ -5,7 +5,7 @@
 # rolling GitHub release tagged v0.1.<n> (the first is v0.1.0; marked "latest") plus a workflow artifact.
 # Everything is signed with the upload keystore from the KEYSTORE_BASE64 / KEYSTORE_PASSWORD / KEY_ALIAS / KEY_PASSWORD secrets; without them the run fails.
 # With the PLAY_STORE_SERVICE_ACCOUNT_JSON secret it also uploads that bundle
-# (versionCode = this run's number) to Google Play's internal track. publish-play-store.yml promotes it further.
+# (versionCode = this run's number) to Google Play's internal track (always internal; promoting to other tracks is done in Play Console).
 name: Test APK
 
 on:
@@ -211,8 +211,7 @@ jobs:
             --package org.goodcompany.app \
             --aab dist/good-company-play.aab \
             --mapping dist/mapping-play.txt \
-            --release-notes store-listing/text \
-            --track internal
+            --release-notes store-listing/text
 
       - name: Remove secrets
         if: always()

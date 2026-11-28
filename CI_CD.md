@@ -1,14 +1,12 @@
 # CI/CD
 
-Three workflows:
+Two workflows:
 
 - [`.github/workflows/ci.yml`](.github/workflows/ci.yml) (**CI**) runs on every pull request, on pushes to `main`,
   and on manual dispatch. Newer runs cancel older ones for the same PR or branch.
 - [`.github/workflows/test-apk.yml`](.github/workflows/test-apk.yml) (**Test APK**) runs after CI succeeds on a
   push to `main` (every merged PR), and on manual dispatch. It publishes installable test APKs; see
   [Releases](#releases). With the Play secrets it also uploads the Play bundle to Google Play's internal track.
-- [`.github/workflows/publish-play-store.yml`](.github/workflows/publish-play-store.yml) (**Publish to Play Store**),
-  manual only, promotes that build to closed testing, open testing or production; see [Google Play](#google-play).
 
 ## CI jobs (all run in parallel)
 
@@ -63,14 +61,13 @@ Run it by hand from **Actions → Test APK → Run workflow**, for example after
 ## Google Play
 
 The Play listing itself (text, graphics, Data safety) is in [`store-listing/`](store-listing/README.md). Uploads work
-like in neteinstein/sms-redirect, with one difference: other tracks get the **same** build by promotion, not a rebuild,
-because `versionCode` is the Test APK run number (the sideload self-update depends on it) and Play never takes a
-versionCode twice.
+like in neteinstein/sms-redirect, with one difference: CI only ever uploads to the **internal** track. Promoting a
+build to other tracks is done in Play Console, because `versionCode` is the Test APK run number (the sideload
+self-update depends on it) and Play never takes a versionCode twice.
 
 ```
 merge to main → CI green → Test APK (run N) ─┬─ GitHub release v0.1.x (APKs + AAB)
                                              └─ the same AAB, versionCode N → Play internal track
-Actions → Publish to Play Store (by hand)  ───── newest internal release → alpha / beta / production
 ```
 
 - **Automatic, every merge:** Test APK builds `:androidApp:bundleRelease` in the same Gradle run as the APKs (the same
@@ -80,11 +77,7 @@ Actions → Publish to Play Store (by hand)  ───── newest internal rel
   `store-listing/text/<locale>/release_notes.txt`. It is skipped, with a notice, while `PLAY_STORE_SERVICE_ACCOUNT_JSON`
   is missing. A Play failure fails the run, but the GitHub release is
   already out.
-- **By hand, other tracks:** **Actions → Publish to Play Store → Run workflow**, pick `track` (`alpha` = closed
-  testing, `beta` = open testing, `production`), `from` (normally `internal`) and `status` (`completed` rolls it out;
-  `draft` leaves it in Play Console to roll out, e.g. staged, from there). The release notes come from the branch you
-  run it from, so update `release_notes.txt` first.
-- **The uploader** is `.github/scripts/play_publish.py` (unit tests next to it, run by both workflows): it commits the
+- **The uploader** is `.github/scripts/play_publish.py` (unit tests next to it, run by CI and Test APK): it commits the
   edit with or without `changesNotSentForReview`, whichever Play asks for, creates a draft while the app itself is
   still a draft, and explains errors only Play Console can fix.
 
@@ -141,7 +134,7 @@ Nothing else is secret. The Anthropic API key is supplied by each user in the ap
 
 | Platform | Debug | Release | Distribution |
 |---|---|---|---|
-| Android (Play `release`) | debug keystore (AGP default) | **unsigned** in PR CI. **Signed** test APK and AAB on every merge (keystore secrets, required). Locally, signed if `keystore.properties` exists | test APK and AAB on the latest release. Play: the AAB goes to the internal track on every merge (with the Play secrets), other tracks by hand with **Publish to Play Store** |
+| Android (Play `release`) | debug keystore (AGP default) | **unsigned** in PR CI. **Signed** test APK and AAB on every merge (keystore secrets, required). Locally, signed if `keystore.properties` exists | test APK and AAB on the latest release. Play: the AAB goes to the internal track on every merge (with the Play secrets), other tracks only from Play Console |
 | Android (`sideload`) | n/a | **unsigned** in PR CI. **Signed** test APK on every merge; same `keystore.properties` mechanism | test APK on the latest release. Never upload this build to Play (it declares `READ_CALL_LOG`, `READ_CONTACTS`, `WRITE_CONTACTS` and `REQUEST_INSTALL_PACKAGES`) |
 | iOS | CI builds the simulator app **without signing** | not built in CI | manual: set `TEAM_ID` in `iosApp/Configuration/Signing.xcconfig` (gitignored), Archive in Xcode |
 | Web | n/a | unsigned static bundle (`web-dist` artifact) | not deployed automatically. Any static host works (needs `application/wasm` MIME type) |

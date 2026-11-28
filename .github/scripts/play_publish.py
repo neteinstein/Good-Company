@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Upload an Android App Bundle to a Google Play track, or promote what is on one track to another.
+"""Upload an Android App Bundle to the Google Play internal track.
 
 Ported from neteinstein/sms-redirect. Play requires the `changesNotSentForReview` query parameter in
 some publishing states (after a rejected update, with managed publishing) and refuses it in others
@@ -12,9 +12,10 @@ the errors that only a change in Play Console can fix.
 Release notes ("What's new") come from store-listing/text/<locale>/release_notes.txt.
 
 Needs `google-auth` and `requests`. Usage:
-  play_publish.py --key key.json --package org.goodcompany.app --aab app.aab --track internal \
+  play_publish.py --key key.json --package org.goodcompany.app --aab app.aab \
       [--mapping mapping.txt] [--release-notes store-listing/text]
-  play_publish.py --key key.json --package org.goodcompany.app --promote-from internal --track beta
+
+Uploads always go to the internal track; promoting to other tracks is done in Play Console.
 """
 
 from __future__ import annotations
@@ -29,6 +30,7 @@ UPLOAD_API = "https://androidpublisher.googleapis.com/upload/androidpublisher/v3
 SCOPE = "https://www.googleapis.com/auth/androidpublisher"
 REVIEW_FLAG = "changesNotSentForReview"
 RELEASE_NOTES_LIMIT = 500
+TRACK = "internal"
 
 # Errors no retry can fix: what the maintainer has to do, keyed by a fragment of Play's message.
 CONSOLE_ONLY_ERRORS = [
@@ -114,19 +116,6 @@ def upload_stage(aab: str, mapping: str | None = None):
         if mapping:
             client.upload_mapping(edit, version_code, mapping)
         return [version_code]
-
-    return stage
-
-
-def promote_stage(from_track: str):
-    """The versionCodes of the newest release on [from_track]."""
-
-    def stage(client, edit: str) -> list[int]:
-        releases = [r for r in client.get_track(edit, from_track).get("releases", []) if r.get("versionCodes")]
-        if not releases:
-            raise PlayError(404, f"The '{from_track}' track has no release to promote.")
-        newest = max(releases, key=lambda r: max(int(c) for c in r["versionCodes"]))
-        return sorted(int(c) for c in newest["versionCodes"])
 
     return stage
 
@@ -217,9 +206,6 @@ class PlayClient:
                 data=file,
             )
 
-    def get_track(self, edit: str, track: str) -> dict:
-        return self._call("GET", f"{self.api}/edits/{edit}/tracks/{track}")
-
     def update_track(self, edit: str, track: str, version_codes: list[int], status: str, notes: list[dict]) -> None:
         release = {"versionCodes": [str(c) for c in version_codes], "status": status}
         if notes:
@@ -235,19 +221,16 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--key", required=True, help="service account JSON file")
     parser.add_argument("--package", required=True)
-    source = parser.add_mutually_exclusive_group(required=True)
-    source.add_argument("--aab", help="bundle to upload")
-    source.add_argument("--promote-from", help="track whose newest release goes to --track")
+    parser.add_argument("--aab", required=True, help="bundle to upload")
     parser.add_argument("--mapping", help="R8 mapping.txt for the uploaded bundle")
-    parser.add_argument("--track", required=True)
     parser.add_argument("--status", default="completed")
     parser.add_argument("--release-notes", help="folder with <locale>/release_notes.txt")
     args = parser.parse_args(argv)
 
-    stage = upload_stage(args.aab, args.mapping) if args.aab else promote_stage(args.promote_from)
+    stage = upload_stage(args.aab, args.mapping)
     try:
         notes = read_release_notes(args.release_notes)
-        codes = publish(PlayClient(args.key, args.package), stage, args.track, args.status, notes=notes)
+        codes = publish(PlayClient(args.key, args.package), stage, TRACK, args.status, notes=notes)
     except ValueError as error:
         print(f"::error::{error}", flush=True)
         return 1
@@ -259,8 +242,7 @@ def main(argv: list[str] | None = None) -> int:
         return 1
 
     what = f"versionCode {', '.join(map(str, codes))}"
-    verb = f"Promoted {what} from '{args.promote_from}'" if args.promote_from else f"Uploaded {what}"
-    summary = f"{verb} to the Play '{args.track}' track ({args.status})."
+    summary = f"Uploaded {what} to the Play '{TRACK}' track ({args.status})."
     print(summary)
     if os.environ.get("GITHUB_STEP_SUMMARY"):
         with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as out:
