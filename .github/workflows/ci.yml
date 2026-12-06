@@ -140,8 +140,10 @@ jobs:
           retention-days: 14
 
   # ── iOS: Kotlin framework + hand-authored Xcode project (simulator, unsigned) ───────
+  # Disabled for now (macOS runners are off): remove the `if: false` line to turn it back on.
   build-ios:
     name: Build (iOS)
+    if: false
     runs-on: macos-latest
     timeout-minutes: 60
     steps:
