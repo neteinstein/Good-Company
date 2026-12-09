@@ -1,4 +1,4 @@
-O Good Company é um pequeno CRM para a amizade. Lembra-te do que os teus amigos adoram, dos anos dos filhos deles e da última vez que estiveram juntos, e recebe um lembrete suave antes que passe demasiado tempo. Tudo fica no teu telemóvel: sem conta e sem servidores nossos.
+O Good Company é um CRM pessoal para a amizade: uma forma tranquila de manter o contacto com as pessoas que importam. Lembra-te do que os teus amigos adoram, dos aniversários deles e dos filhos, e da última vez que estiveram juntos, e recebe um lembrete suave antes que passe demasiado tempo. Tudo fica no teu telemóvel: sem conta e sem servidores nossos.
 
 AS TUAS PESSOAS, NUM RELANCE
 • Hoje mostra com quem pôr a conversa em dia, quem vais ver em breve e o que aí vem esta semana
@@ -6,6 +6,11 @@ AS TUAS PESSOAS, NUM RELANCE
 • Uma pontuação de calor mostra de quem te estás a afastar (ou esconde-a, se preferires)
 • Adiciona amigos a partir dos contactos com o seletor do Android, importa um ficheiro .vcf ou adiciona-os à mão
 • Um widget “Quem se segue” para o ecrã principal
+
+LEMBRETES DE ANIVERSÁRIOS E PARA MANTER O CONTACTO
+• Lembretes de aniversários dos teus amigos, dos filhos e da família deles, e de aniversários de casamento ou namoro
+• Um aviso quando alguém passa do seu ritmo, ou uma só nota semanal tranquila em vez de uma enxurrada de notificações
+• Lembretes para tudo o resto (“Comprar bilhetes para o concerto”), uma vez ou a repetir
 
 TUDO SOBRE UM AMIGO
 • O que adoram e o que não gostam: comida, bebidas, música, passatempos
@@ -24,7 +29,6 @@ CÍRCULOS E PLANOS
 • Círculos como “Noite de jogos” ou “Malta do surf”, com o seu próprio ritmo
 • Planos com data e hora, que podes juntar ao calendário, e depois dizer como correu
 • “Quem está livre para…?” encontra boa companhia para uma caminhada, uns copos ou um almoço
-• Lembretes, com uma nota semanal tranquila em vez de uma enxurrada de notificações
 
 O TEU ANO EM AMIZADE
 • Um olhar sobre o teu ano: encontros, quem viste mais, os sítios favoritos e a tua rede de pessoas
@@ -45,4 +49,4 @@ PRIVADO DE RAIZ
 • Bloqueio da app opcional com impressão digital, rosto ou PIN, e notificações privadas no ecrã de bloqueio
 • As sugestões do calendário são opcionais e nunca saem do teu telemóvel
 
-Em português, inglês, espanhol, francês e romeno, em modo claro e escuro. Explora primeiro com amigos de exemplo e remove-os com um toque.
+Um CRM pessoal, um diário de amizades e um lembrete de aniversários numa só app. Em português, inglês, espanhol, francês e romeno, em modo claro e escuro. Explora primeiro com amigos de exemplo e remove-os com um toque.

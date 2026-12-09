@@ -1,4 +1,4 @@
-Good Company est un petit CRM pour l’amitié. Retiens ce que tes amis adorent, l’anniversaire de leurs enfants et la dernière fois que vous vous êtes vus, et reçois un doux rappel avant qu’il ne passe trop de temps. Tout reste sur ton téléphone : pas de compte, et aucun serveur à nous.
+Good Company est un CRM personnel pour l’amitié : une façon douce de garder le contact avec les gens qui comptent. Retiens ce que tes amis adorent, leur anniversaire et celui de leurs enfants, et la dernière fois que vous vous êtes vus, et reçois un rappel avant qu’il ne passe trop de temps. Tout reste sur ton téléphone : pas de compte, et aucun serveur à nous.
 
 TES PROCHES, EN UN COUP D’ŒIL
 • Aujourd’hui te montre avec qui reprendre contact, qui tu vois bientôt et ce qui arrive cette semaine
@@ -6,6 +6,11 @@ TES PROCHES, EN UN COUP D’ŒIL
 • Un score de chaleur montre de qui tu t’éloignes (ou masque-le, si tu préfères)
 • Ajoute des amis depuis tes contacts avec le sélecteur d’Android, importe un fichier .vcf ou ajoute-les à la main
 • Un widget « Qui est le prochain » pour ton écran d’accueil
+
+RAPPELS D’ANNIVERSAIRE ET POUR GARDER LE CONTACT
+• Rappels d’anniversaire de tes amis, de leurs enfants et de leur famille, et de leurs anniversaires de couple
+• Un rappel quand quelqu’un dépasse son rythme, ou une seule note hebdomadaire calme plutôt qu’un flot de notifications
+• Des rappels pour tout le reste (« Réserver les places pour le concert »), une fois ou en répétition
 
 TOUT SUR UN AMI
 • Ce qu’il adore et ce qu’il n’aime pas : cuisine, boissons, musique, loisirs
@@ -24,7 +29,6 @@ CERCLES ET PROJETS
 • Des cercles comme « Soirée jeux » ou « Bande du surf », avec leur propre rythme
 • Des projets avec date et heure, à ajouter à ton agenda, puis dis comment ça s’est passé
 • « Qui est partant pour… ? » trouve de la bonne compagnie pour une rando, un verre ou un déjeuner en semaine
-• Des rappels, avec une note hebdomadaire calme plutôt qu’un flot de notifications
 
 TON ANNÉE EN AMITIÉ
 • Un regard sur ton année : rencontres, qui tu as vu le plus, tes lieux préférés et ton réseau de proches
@@ -45,4 +49,4 @@ PRIVÉE PAR CONCEPTION
 • Verrouillage facultatif de l’app par empreinte, visage ou code, et notifications privées sur l’écran de verrouillage
 • Les suggestions de l’agenda sont facultatives et ne quittent jamais ton téléphone
 
-En français, anglais, portugais, espagnol et roumain, en mode clair et sombre. Explore d’abord avec des amis d’exemple, puis retire-les d’un geste.
+Un CRM personnel, un carnet d’amitié et un rappel d’anniversaire dans une seule app. En français, anglais, portugais, espagnol et roumain, en mode clair et sombre. Explore d’abord avec des amis d’exemple, puis retire-les d’un geste.

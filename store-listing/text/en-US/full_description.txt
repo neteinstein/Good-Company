@@ -1,4 +1,4 @@
-Good Company is a little CRM for friendship. Remember what your friends love, their kids’ birthdays and the last time you saw each other, and get a gentle nudge before it’s been too long. Everything stays on your phone: no account, and no server of ours.
+Good Company is a personal CRM for friends: a gentle way to keep in touch with the people who matter. Remember what your friends love, their birthdays and their kids’ birthdays, and the last time you saw each other, and get a nudge before it’s been too long. Everything stays on your phone: no account, and no server of ours.
 
 YOUR PEOPLE, AT A GLANCE
 • Today shows who to catch up with, who you’re seeing soon and what’s coming up this week
@@ -6,6 +6,11 @@ YOUR PEOPLE, AT A GLANCE
 • A warmth score shows who you’re drifting apart from (or hide it, if you prefer)
 • Add friends from your contacts with Android’s contact picker, import a .vcf file, or add them by hand
 • A “Who’s next” widget for your home screen
+
+BIRTHDAY REMINDERS AND KEEP-IN-TOUCH NUDGES
+• Birthday and anniversary reminders for your friends, their kids and their family
+• A keep-in-touch nudge when someone is past their rhythm, or one calm weekly note instead of a stream of notifications
+• Reminders for anything else (“Book tickets for the concert”), once or on repeat
 
 EVERYTHING ABOUT A FRIEND
 • What they love and what they don’t: food, drinks, music, hobbies
@@ -24,7 +29,6 @@ CIRCLES AND PLANS
 • Circles like “Board game night” or “Surf crew”, with their own rhythm
 • Plans with a date and time, add them to your calendar, and say how it went
 • “Who’s free for…?” finds good company for a hike, drinks or a weekday lunch
-• Reminders, with a calm weekly note instead of a stream of notifications
 
 YOUR YEAR IN FRIENDSHIP
 • A look back at your year: meetups, who you saw most, favourite spots and your network of people
@@ -45,4 +49,4 @@ PRIVATE BY DESIGN
 • Optional app lock with your fingerprint, face or PIN, and private lock-screen notifications
 • Calendar suggestions are opt-in and never leave your phone
 
-In English, Portuguese, Spanish, French and Romanian, in light and dark mode. Explore with sample friends first, and remove them in one tap.
+A personal CRM, friendship tracker and birthday reminder in one. In English, Portuguese, Spanish, French and Romanian, in light and dark mode. Explore with sample friends first, and remove them in one tap.
