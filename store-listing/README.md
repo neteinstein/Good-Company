@@ -27,6 +27,9 @@ store-listing/
 │   ├── phone/                        8 captioned 1080x1920 screenshots
 │   ├── sevenInchTablet/              same 8 moments, 1920x1080 "large screen" layout
 │   └── tenInchTablet/                same 8 moments, 2560x1440 "large screen" layout
+├── video/
+│   ├── brag.mp4                      21-second 1920x1080 launch video with music (shown in the README and on pedrovicente.pt)
+│   └── brag-preview.gif              silent 800x450 preview of it for the README
 ├── scripts/store_assets/build.sh     regenerates everything under graphics/ + screenshots/ (needs Playwright)
 ├── data-safety.md                    cheat-sheet for the Data safety questionnaire
 ├── privacy-policy.md                 the privacy policy published at pedrovicente.pt/privacy/good-company
