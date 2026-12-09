@@ -1,4 +1,4 @@
-Good Company este un mic CRM pentru prietenie. Ține minte ce le place prietenilor tăi, zilele de naștere ale copiilor lor și ultima dată când v-ați văzut, și primește un memento blând înainte să treacă prea mult timp. Totul rămâne pe telefonul tău: fără cont și fără servere de-ale noastre.
+Good Company este un CRM personal pentru prietenie: un mod blând de a păstra legătura cu oamenii care contează. Ține minte ce le place prietenilor tăi, zilele lor de naștere și ale copiilor lor și ultima dată când v-ați văzut, și primește un memento blând înainte să treacă prea mult timp. Totul rămâne pe telefonul tău: fără cont și fără servere de-ale noastre.
 
 OAMENII TĂI, DINTR-O PRIVIRE
 • Azi îți arată cu cine să mai vorbești, pe cine vezi în curând și ce urmează săptămâna asta
@@ -6,6 +6,11 @@ OAMENII TĂI, DINTR-O PRIVIRE
 • Un scor de căldură arată de cine te îndepărtezi (sau ascunde-l, dacă preferi)
 • Adaugă prieteni din contacte cu selectorul Android, importă un fișier .vcf sau adaugă-i de mână
 • Un widget „Cine urmează” pentru ecranul de pornire
+
+MEMENTOURI DE ZILE DE NAȘTERE ȘI CA SĂ PĂSTREZI LEGĂTURA
+• Mementouri de zile de naștere și aniversări pentru prietenii tăi, copiii și familia lor
+• Un memento când cineva a depășit ritmul lui, sau o singură notă săptămânală liniștită în loc de un șuvoi de notificări
+• Mementouri pentru orice altceva („Cumpăr bilete la concert”), o dată sau repetat
 
 TOTUL DESPRE UN PRIETEN
 • Ce iubește și ce nu-i place: mâncare, băuturi, muzică, hobby-uri
@@ -24,7 +29,6 @@ CERCURI ȘI PLANURI
 • Cercuri ca „Seara de jocuri” sau „Gașca de surf”, cu ritmul lor
 • Planuri cu dată și oră, pe care le poți adăuga în calendar, apoi spui cum a fost
 • „Cine e liber pentru…?” găsește companie bună pentru o drumeție, un pahar sau un prânz în timpul săptămânii
-• Mementouri, cu o notă săptămânală liniștită în loc de un șuvoi de notificări
 
 ANUL TĂU ÎN PRIETENIE
 • O privire înapoi la anul tău: întâlniri, pe cine ai văzut cel mai des, locurile preferate și rețeaua ta de oameni
@@ -45,4 +49,4 @@ PRIVAT DIN CONSTRUCȚIE
 • Blocarea opțională a aplicației cu amprentă, față sau PIN, și notificări private pe ecranul de blocare
 • Sugestiile din calendar sunt opționale și nu părăsesc niciodată telefonul
 
-În română, engleză, portugheză, spaniolă și franceză, în modul luminos și întunecat. Explorează mai întâi cu prieteni de exemplu și șterge-i cu o atingere.
+Un CRM personal, un jurnal al prieteniilor și un memento de zile de naștere într-o singură aplicație. În română, engleză, portugheză, spaniolă și franceză, în modul luminos și întunecat. Explorează mai întâi cu prieteni de exemplu și șterge-i cu o atingere.

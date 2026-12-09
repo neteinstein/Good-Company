@@ -1,4 +1,4 @@
-Good Company es un pequeño CRM para la amistad. Recuerda lo que les encanta a tus amigos, los cumpleaños de sus hijos y la última vez que os visteis, y recibe un aviso suave antes de que pase demasiado tiempo. Todo se queda en tu móvil: sin cuenta y sin servidores nuestros.
+Good Company es un CRM personal para la amistad: una forma tranquila de mantener el contacto con la gente que importa. Recuerda lo que les encanta a tus amigos, sus cumpleaños y los de sus hijos, y la última vez que os visteis, y recibe un aviso suave antes de que pase demasiado tiempo. Todo se queda en tu móvil: sin cuenta y sin servidores nuestros.
 
 TU GENTE, DE UN VISTAZO
 • Hoy te muestra con quién ponerte al día, a quién vas a ver pronto y lo que llega esta semana
@@ -6,6 +6,11 @@ TU GENTE, DE UN VISTAZO
 • Una puntuación de calidez muestra con quién os estáis distanciando (o escóndela, si lo prefieres)
 • Añade amigos desde tus contactos con el selector de Android, importa un archivo .vcf o añádelos a mano
 • Un widget “¿Quién sigue?” para tu pantalla de inicio
+
+RECORDATORIOS DE CUMPLEAÑOS Y PARA MANTENER EL CONTACTO
+• Recordatorios de cumpleaños y aniversarios de tus amigos, sus hijos y su familia
+• Un aviso cuando alguien pasa de su ritmo, o una sola nota semanal tranquila en lugar de un aluvión de notificaciones
+• Recordatorios para todo lo demás (“Comprar entradas para el concierto”), una vez o con repetición
 
 TODO SOBRE UN AMIGO
 • Lo que les encanta y lo que no: comida, bebidas, música, aficiones
@@ -24,7 +29,6 @@ CÍRCULOS Y PLANES
 • Círculos como “Noche de juegos” o “Los del surf”, con su propio ritmo
 • Planes con fecha y hora, que puedes añadir al calendario, y luego contar qué tal fue
 • “¿Quién se apunta a…?” encuentra buena compañía para una ruta, unas cañas o una comida entre semana
-• Recordatorios, con una nota semanal tranquila en lugar de un aluvión de notificaciones
 
 TU AÑO EN AMISTAD
 • Un repaso de tu año: encuentros, a quién viste más, tus sitios favoritos y tu red de personas
@@ -45,4 +49,4 @@ PRIVADA DESDE EL DISEÑO
 • Bloqueo de la app opcional con huella, cara o PIN, y notificaciones privadas en la pantalla de bloqueo
 • Las sugerencias del calendario son opcionales y nunca salen de tu móvil
 
-En español, inglés, portugués, francés y rumano, en modo claro y oscuro. Explora primero con amigos de ejemplo y quítalos con un toque.
+Un CRM personal, un diario de amistad y un recordatorio de cumpleaños en una sola app. En español, inglés, portugués, francés y rumano, en modo claro y oscuro. Explora primero con amigos de ejemplo y quítalos con un toque.

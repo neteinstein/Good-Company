@@ -42,8 +42,8 @@ store-listing/
 | Play Console field | File | Limit | Current length |
 |---|---|---|---|
 | App name | `text/<locale>/title.txt` | 30 chars | 25 en-US · 27 pt-PT · 27 es-ES · 25 fr-FR · 29 ro |
-| Short description | `text/<locale>/short_description.txt` | 80 chars | 72 en-US · 76 pt-PT · 77 es-ES · 80 fr-FR · 74 ro |
-| Full description | `text/<locale>/full_description.txt` | 4000 chars | 2858 en-US · 3205 pt-PT · 3206 es-ES · 3386 fr-FR · 3228 ro |
+| Short description | `text/<locale>/short_description.txt` | 80 chars | 79 en-US · 72 pt-PT · 75 es-ES · 76 fr-FR · 80 ro |
+| Full description | `text/<locale>/full_description.txt` | 4000 chars | 3250 en-US · 3659 pt-PT · 3641 es-ES · 3849 fr-FR · 3675 ro |
 | What's new (this release) | `text/<locale>/release_notes.txt` | 500 chars | 294 en-US · 333 pt-PT · 342 es-ES · 338 fr-FR · 342 ro |
 
 Paste each file's contents verbatim into the matching field for that locale. Play's locale codes are
@@ -51,7 +51,9 @@ Paste each file's contents verbatim into the matching field for that locale. Pla
 `values-es`, `values-fr`, `values-ro`). Set **en-US** as the default language.
 
 The store title is **"Good Company: Friends CRM"**: "Friends CRM" is how the brief describes the app and what
-people search for. The name on the device stays "Good Company"; Play allows the two to differ.
+people search for. The name on the device stays "Good Company"; Play allows the two to differ. The short
+description and the first lines of the full description carry the other search terms in each language: "personal
+CRM", "keep in touch" and "birthday reminders" (*CRM pessoal / manter o contacto / aniversários*, …).
 
 The translations reuse the app's own words from each `strings.xml` (closeness levels *Íntimos / Próximos /
 Amigos / Conhecidos*, *Círculos*, *Quem está livre para…?*, *O teu ano em amizade*, …) and its informal tone
