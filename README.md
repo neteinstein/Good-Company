@@ -17,6 +17,13 @@
   <img src="https://img.shields.io/badge/platforms-Android_·_iOS_·_Web-E5574F" alt="Android, iOS, Web">
 </p>
 
+<p align="center">
+  <a href="store-listing/video/brag.mp4">
+    <img src="store-listing/video/brag-preview.gif" alt="Good Company launch video (click for the full video with sound)" width="720">
+  </a><br>
+  <sub>21-second launch video, made with <a href="https://github.com/latent-spaces/brag">brag</a>. Click for the full version with sound.</sub>
+</p>
+
 ---
 
 ## ✨ What it does
